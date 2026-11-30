@@ -97,7 +97,7 @@
                         </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
-                            <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="200" />
+                            <DataGridTextColumn Header="Соискатель" Binding="{Binding UserName}" Width="200" />
                             <DataGridTextColumn Header="Желаемая должность" Binding="{Binding DesiredPosition}" Width="200" />
                             <DataGridTextColumn Header="Опыт" Binding="{Binding Experience}" Width="*" />
                             <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120" />
@@ -146,7 +146,7 @@
                         </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
-                            <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="190" />
+                            <DataGridTextColumn Header="Агент" Binding="{Binding UserName}" Width="190" />
                             <DataGridTextColumn Header="Должность" Binding="{Binding PositionTitle}" Width="180" />
                             <DataGridTextColumn Header="Оклад" Binding="{Binding Salary}" Width="110" />
                             <DataGridTextColumn Header="Тип занятости" Binding="{Binding EmploymentType}" Width="140" />
@@ -198,7 +198,7 @@
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
                             <DataGridTextColumn Header="Соискатель (резюме)" Binding="{Binding ResumeUser}" Width="200" />
                             <DataGridTextColumn Header="Должность" Binding="{Binding PositionTitle}" Width="180" />
-                            <DataGridTextColumn Header="Вакансия пользователя" Binding="{Binding VacancyUser}" Width="200" />
+                            <DataGridTextColumn Header="Агент (вакансия)" Binding="{Binding VacancyUser}" Width="200" />
                             <DataGridTextColumn Header="Дата отклика" Binding="{Binding ResponseDate}" Width="110" />
                             <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="*" />
                         </DataGrid.Columns>

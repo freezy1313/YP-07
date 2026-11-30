@@ -84,7 +84,7 @@
                         <TextBlock Text="seeker01 / Seeker123! — соискатель"
                                    FontSize="12"
                                    Foreground="{StaticResource MutedBrush}" />
-                        <TextBlock Text="employer01 / Employer123! — работодатель"
+                        <TextBlock Text="agent01 / Agent123! — агент"
                                    FontSize="12"
                                    Foreground="{StaticResource MutedBrush}" />
                         <TextBlock Text="admin01 / Admin123! — администратор"

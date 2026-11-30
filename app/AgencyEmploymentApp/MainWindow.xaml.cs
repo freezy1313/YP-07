@@ -11,7 +11,7 @@ public partial class MainWindow : Window
     private readonly string _login;
     private readonly bool _isAdmin;
     private readonly bool _isSeeker;
-    private readonly bool _isEmployer;
+    private readonly bool _isAgent;
 
     public MainWindow(User user, string login)
     {
@@ -21,7 +21,7 @@ public partial class MainWindow : Window
         _login = login;
         _isAdmin = user.Role.Name == "Администратор";
         _isSeeker = user.Role.Name == "Соискатель";
-        _isEmployer = user.Role.Name == "Работодатель";
+        _isAgent = user.Role.Name == "Агент";
 
         UserNameText.Text = FullName(user);
         UserRoleText.Text = $"{user.Role.Name} · {login}";
@@ -102,7 +102,7 @@ public partial class MainWindow : Window
             .Include(v => v.WorkMode)
             .AsQueryable();
 
-        if (_isEmployer)
+        if (_isAgent)
         {
             query = query.Where(v => v.UserId == _user.UserId);
         }
@@ -122,7 +122,7 @@ public partial class MainWindow : Window
         }).ToList();
 
         VacanciesGrid.ItemsSource = rows;
-        VacanciesSummary.Text = _isEmployer
+        VacanciesSummary.Text = _isAgent
             ? $"Мои вакансии: {rows.Count}"
             : $"Вакансии в системе: {rows.Count}";
     }
@@ -141,7 +141,7 @@ public partial class MainWindow : Window
         {
             query = query.Where(a => a.Resume.UserId == _user.UserId);
         }
-        else if (_isEmployer)
+        else if (_isAgent)
         {
             query = query.Where(a => a.Vacancy.UserId == _user.UserId);
         }
@@ -161,7 +161,7 @@ public partial class MainWindow : Window
         ApplicationsGrid.ItemsSource = rows;
         ApplicationsSummary.Text = _isSeeker
             ? $"Мои отклики: {rows.Count}"
-            : _isEmployer
+            : _isAgent
                 ? $"Отклики на мои вакансии: {rows.Count}"
                 : $"Отклики в системе: {rows.Count}";
     }
