@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17325A"/>
+      <stop offset="1" stop-color="#2A9D8F"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(55 80)">
+    <rect width="440" height="440" rx="99" fill="url(#g)"/>
+    <rect x="156" y="125" width="128" height="84" rx="24" fill="none"
+          stroke="#FFFFFF" stroke-width="20"/>
+    <rect x="99" y="178" width="242" height="154" rx="22" fill="#FFFFFF"/>
+    <path d="M152 258 L200 303 L293 209" fill="none" stroke="#2A9D8F"
+          stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="555" y="196" font-family="Segoe UI, Arial, sans-serif"
+        font-size="30" font-weight="700" letter-spacing="7" fill="#2A9D8F">АИС</text>
+  <text x="551" y="300" font-family="Segoe UI, Arial, sans-serif"
+        font-size="104" font-weight="700" fill="#1F3864">АГЕНТСТВО</text>
+  <text x="555" y="382" font-family="Segoe UI, Arial, sans-serif"
+        font-size="44" fill="#3D4A5C">ПО ТРУДОУСТРОЙСТВУ</text>
+  <text x="557" y="428" font-family="Segoe UI, Arial, sans-serif"
+        font-size="22" letter-spacing="4" fill="#6B7785">ИНФОРМАЦИОННАЯ СИСТЕМА</text>
+</svg>
