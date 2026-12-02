@@ -252,7 +252,7 @@ CREATE INDEX idx_applications_response_date ON applications (response_date);
 -- Роли
 INSERT INTO roles (role_id, name, description) VALUES
     (1, 'Соискатель',   'Пользователь, ищущий работу'),
-    (2, 'Работодатель', 'Пользователь, размещающий вакансии'),
+    (2, 'Агент', 'Агент по трудоустройству: ведёт вакансии и работает с откликами'),
     (3, 'Администратор', 'Пользователь, управляющий справочниками');
 
 -- Учётные данные (пароли хранятся в виде bcrypt-хешей)
@@ -262,11 +262,11 @@ INSERT INTO authorizations (authorization_id, login, password_hash) VALUES
     (3,  'seeker03',   crypt('Seeker123!',   gen_salt('bf', 8))),
     (4,  'seeker04',   crypt('Seeker123!',   gen_salt('bf', 8))),
     (5,  'seeker05',   crypt('Seeker123!',   gen_salt('bf', 8))),
-    (6,  'employer01', crypt('Employer123!', gen_salt('bf', 8))),
-    (7,  'employer02', crypt('Employer123!', gen_salt('bf', 8))),
-    (8,  'employer03', crypt('Employer123!', gen_salt('bf', 8))),
+    (6,  'agent01',    crypt('Agent123!',    gen_salt('bf', 8))),
+    (7,  'agent02',    crypt('Agent123!',    gen_salt('bf', 8))),
+    (8,  'agent03',    crypt('Agent123!',    gen_salt('bf', 8))),
     (9,  'admin01',    crypt('Admin123!',    gen_salt('bf', 8))),
-    (10, 'employer04', crypt('Employer123!', gen_salt('bf', 8)));
+    (10, 'agent04',    crypt('Agent123!',    gen_salt('bf', 8)));
 
 -- Пользователи
 INSERT INTO users (user_id, role_id, last_name, first_name, middle_name,
