@@ -1,12 +1,10 @@
 ﻿<Window x:Class="AgencyEmploymentApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Агентство по трудоустройству — главное окно"
+        Title="АИС «Агентство по трудоустройству» — главное окно"
         Height="760" Width="1200"
         MinHeight="600" MinWidth="900"
-        WindowStartupLocation="CenterScreen"
-        Background="{StaticResource PageBrush}"
-        FontFamily="Segoe UI">
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -14,87 +12,49 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="24,14">
+        <Border Grid.Row="0" Style="{StaticResource HeaderPanelStyle}">
             <Grid>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Агентство по трудоустройству"
-                               Foreground="White"
-                               FontSize="20"
-                               FontWeight="SemiBold" />
-                    <TextBlock Text="Информационная система подбора персонала"
-                               Foreground="#C9D6E8"
-                               FontSize="12"
-                               Margin="0,3,0,0" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/Resources/Images/logo-mark.png"
+                           Width="40" Height="40"
+                           Stretch="Uniform"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="АИС «Агентство по трудоустройству»"
+                                   Style="{StaticResource HeaderTitleStyle}" />
+                        <TextBlock Text="Информационная система подбора персонала"
+                                   Style="{StaticResource HeaderSubtitleStyle}" />
+                    </StackPanel>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center">
-                    <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,18,0" VerticalAlignment="Center">
                         <TextBlock x:Name="UserNameText"
-                                   Foreground="White"
-                                   FontSize="15"
-                                   FontWeight="SemiBold"
-                                   HorizontalAlignment="Right" />
+                                   Style="{StaticResource HeaderUserStyle}" />
                         <TextBlock x:Name="UserRoleText"
-                                   Foreground="#C9D6E8"
-                                   FontSize="12"
-                                   HorizontalAlignment="Right" />
+                                   Style="{StaticResource HeaderRoleStyle}" />
                     </StackPanel>
                     <Button Content="Выйти"
-                            Width="86"
+                            Style="{StaticResource HeaderButtonStyle}"
                             Height="34"
-                            Background="#2F80ED"
-                            Foreground="White"
-                            BorderThickness="0"
-                            FontWeight="SemiBold"
-                            Cursor="Hand"
                             Click="LogoutButton_Click" />
                 </StackPanel>
             </Grid>
         </Border>
 
-        <TabControl Grid.Row="1"
-                    Margin="20,16,20,10"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    FontSize="13">
+        <TabControl Grid.Row="1" Margin="20,16,20,12">
             <TabItem Header="Резюме">
-                <Grid Margin="0,10,0,0">
+                <Grid Margin="2,10,2,2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <TextBlock x:Name="ResumesSummary"
-                               Foreground="{StaticResource MutedBrush}"
-                               Margin="2,0,0,8" />
-                    <DataGrid x:Name="ResumesGrid"
-                              Grid.Row="1"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#E8EEF6"
-                              RowBackground="White"
-                              AlternatingRowBackground="#F7FAFF"
-                              Background="White"
-                              BorderBrush="#DCE4EF"
-                              BorderThickness="1"
-                              ColumnHeaderHeight="36"
-                              RowHeight="30"
-                              FontSize="12.5">
-                        <DataGrid.ColumnHeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="#EAF1FB" />
-                                <Setter Property="Foreground" Value="#1F3A5F" />
-                                <Setter Property="FontWeight" Value="SemiBold" />
-                                <Setter Property="Padding" Value="8,0" />
-                                <Setter Property="BorderThickness" Value="0,0,1,1" />
-                                <Setter Property="BorderBrush" Value="#DCE4EF" />
-                            </Style>
-                        </DataGrid.ColumnHeaderStyle>
+                               Style="{StaticResource SummaryTextStyle}" />
+                    <DataGrid x:Name="ResumesGrid" Grid.Row="1">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
                             <DataGridTextColumn Header="Соискатель" Binding="{Binding UserName}" Width="200" />
@@ -109,41 +69,14 @@
             </TabItem>
 
             <TabItem Header="Вакансии">
-                <Grid Margin="0,10,0,0">
+                <Grid Margin="2,10,2,2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <TextBlock x:Name="VacanciesSummary"
-                               Foreground="{StaticResource MutedBrush}"
-                               Margin="2,0,0,8" />
-                    <DataGrid x:Name="VacanciesGrid"
-                              Grid.Row="1"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#E8EEF6"
-                              RowBackground="White"
-                              AlternatingRowBackground="#F7FAFF"
-                              Background="White"
-                              BorderBrush="#DCE4EF"
-                              BorderThickness="1"
-                              ColumnHeaderHeight="36"
-                              RowHeight="30"
-                              FontSize="12.5">
-                        <DataGrid.ColumnHeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="#EAF1FB" />
-                                <Setter Property="Foreground" Value="#1F3A5F" />
-                                <Setter Property="FontWeight" Value="SemiBold" />
-                                <Setter Property="Padding" Value="8,0" />
-                                <Setter Property="BorderThickness" Value="0,0,1,1" />
-                                <Setter Property="BorderBrush" Value="#DCE4EF" />
-                            </Style>
-                        </DataGrid.ColumnHeaderStyle>
+                               Style="{StaticResource SummaryTextStyle}" />
+                    <DataGrid x:Name="VacanciesGrid" Grid.Row="1">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
                             <DataGridTextColumn Header="Агент" Binding="{Binding UserName}" Width="190" />
@@ -159,41 +92,14 @@
             </TabItem>
 
             <TabItem Header="Отклики">
-                <Grid Margin="0,10,0,0">
+                <Grid Margin="2,10,2,2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <TextBlock x:Name="ApplicationsSummary"
-                               Foreground="{StaticResource MutedBrush}"
-                               Margin="2,0,0,8" />
-                    <DataGrid x:Name="ApplicationsGrid"
-                              Grid.Row="1"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              HeadersVisibility="Column"
-                              GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#E8EEF6"
-                              RowBackground="White"
-                              AlternatingRowBackground="#F7FAFF"
-                              Background="White"
-                              BorderBrush="#DCE4EF"
-                              BorderThickness="1"
-                              ColumnHeaderHeight="36"
-                              RowHeight="30"
-                              FontSize="12.5">
-                        <DataGrid.ColumnHeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="#EAF1FB" />
-                                <Setter Property="Foreground" Value="#1F3A5F" />
-                                <Setter Property="FontWeight" Value="SemiBold" />
-                                <Setter Property="Padding" Value="8,0" />
-                                <Setter Property="BorderThickness" Value="0,0,1,1" />
-                                <Setter Property="BorderBrush" Value="#DCE4EF" />
-                            </Style>
-                        </DataGrid.ColumnHeaderStyle>
+                               Style="{StaticResource SummaryTextStyle}" />
+                    <DataGrid x:Name="ApplicationsGrid" Grid.Row="1">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" />
                             <DataGridTextColumn Header="Соискатель (резюме)" Binding="{Binding ResumeUser}" Width="200" />
@@ -207,11 +113,10 @@
             </TabItem>
         </TabControl>
 
-        <StatusBar Grid.Row="2" Background="#EAF1FB" BorderBrush="#DCE4EF" BorderThickness="0,1,0,0">
+        <StatusBar Grid.Row="2">
             <StatusBarItem>
                 <TextBlock x:Name="StatusBarText"
-                           Foreground="{StaticResource MutedBrush}"
-                           FontSize="12" />
+                           Style="{StaticResource MutedTextStyle}" />
             </StatusBarItem>
         </StatusBar>
     </Grid>

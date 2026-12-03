@@ -38,6 +38,21 @@ agency-employment-system/
 │       ├── logo-monochrome.svg
 │       ├── logo-primary.png
 │       └── logo-primary.svg
+├── app/
+│   ├── AgencyEmploymentSystem.sln
+│   └── AgencyEmploymentApp/
+│       ├── AgencyEmploymentApp.csproj
+│       ├── App.xaml
+│       ├── LoginWindow.xaml
+│       ├── MainWindow.xaml
+│       └── Resources/
+│           ├── Icons/
+│           │   └── app-icon.ico
+│           ├── Images/
+│           │   ├── logo-mark.png
+│           │   └── logo-primary.png
+│           └── Themes/
+│               └── Styles.xaml
 ├── diagrams/
 │   ├── ПР1.2 Use-Case диаграмма.vsdx
 │   ├── ПР1.2 Use-Case диаграмма.png
@@ -76,6 +91,8 @@ agency-employment-system/
   по вакансиям и откликам, отчёт и сохранённый скрипт запроса.
 - `PR1_6` — ветка практической работы № 1.6: руководство по стилю,
   логотип, иконка приложения и отчёт.
+- `PR2_1` — ветка практической работы № 2.1: словарь стилей WPF,
+  ресурсы приложения, настройка Git в Visual Studio и отчёт.
 
 ## Практическая работа № 1.2
 
@@ -113,7 +130,7 @@ agency-employment-system/
 ```bash
 git clone https://github.com/freezy1313/YP-07.git
 cd YP-07
-git switch PR1_6
+git switch PR2_1
 ```
 
 Просмотр истории:
@@ -211,3 +228,28 @@ psql -U postgres -h localhost -p 5432 -d ais_agency_employment \
 и нейтральные цвета. Шрифт интерфейса — Segoe UI, документов —
 Times New Roman 14 pt. Логотип — портфель с галочкой в скруглённом
 квадрате; иконка повторяет знак без текста.
+
+## Практическая работа № 2.1
+
+В ветке `PR2_1` настроен WPF-проект и создан словарь стилей
+`app/AgencyEmploymentApp/Resources/Themes/Styles.xaml`:
+
+- `Resources/Icons/app-icon.ico` — иконка приложения, заданная
+  в проекте через свойство `ApplicationIcon`;
+- `Resources/Images/logo-mark.png` и `logo-primary.png` — знак
+  и основной логотип для окна входа и шапки главного окна;
+- `Resources/Themes/Styles.xaml` — словарь ресурсов: палитра бренда,
+  типографика, карточки, кнопки, поля ввода, вкладки, таблицы
+  `DataGrid`, строка состояния и базовый стиль окна;
+- `App.xaml` — словарь подключён через `ResourceDictionary.MergedDictionaries`,
+  поэтому стили доступны всем окнам приложения;
+- `LoginWindow.xaml` и `MainWindow.xaml` — разметка переведена
+  на общие стили, фирменные цвета и логотип;
+- `AgencyEmploymentApp.csproj` — добавлены `ApplicationIcon`
+  и ресурсы изображений.
+
+Репозиторий и ветка `PR2_1` ведутся средствами Visual Studio:
+изменения отображаются на вкладке «Изменения Git», фиксируются
+и отправляются в GitHub без переписывания предыдущих коммитов.
+Отчёт по работе размещён в `docs/ПР2.1 Создание словаря стилей.docx`
+и `docs/ПР2.1 Создание словаря стилей.pdf`.
